@@ -6,6 +6,12 @@ El proyecto también incluye una pantalla para probar pagos simulados con tarjet
 
 La aplicación está desarrollada con Angular y TypeScript. Guarda los datos en el navegador para que sigan disponibles después de recargar la página.
 
+## Diagrama entidad-relación
+
+[![Diagrama entidad-relación de Poli Shop](docs/Modelo_ER_Mercado.png)](docs/Modelo_ER_Mercado.png)
+
+[Archivo editable para draw.io](docs/Modelo_ER_Mercado.drawio)
+
 ## Cómo probarlo
 
 ```sh
