@@ -1,0 +1,189 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="mercado-er" name="Modelo ER">
+    <mxGraphModel dx="4628" dy="1262" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1450" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=25;fontStyle=1;fontColor=#172554;" value="MODELO ENTIDAD–RELACIÓN | MERCADO VIRTUAL" vertex="1">
+          <mxGeometry height="40" width="1680" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;align=left;fontSize=13;fontColor=#475569;" value="PK: clave primaria   •   FK: clave foránea   •   UQ: único   |   Notación pata de cuervo" vertex="1">
+          <mxGeometry height="30" width="1680" x="40" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="g1" parent="1" style="text;html=1;align=left;fontSize=15;fontStyle=1;fontColor=#334155;" value="01  CLIENTES" vertex="1">
+          <mxGeometry height="30" width="500" x="40" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="g2" parent="1" style="text;html=1;align=left;fontSize=15;fontStyle=1;fontColor=#334155;" value="02  CATÁLOGO" vertex="1">
+          <mxGeometry height="30" width="520" x="620" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="g3" parent="1" style="text;html=1;align=left;fontSize=15;fontStyle=1;fontColor=#334155;" value="03  CARRO DE COMPRAS" vertex="1">
+          <mxGeometry height="30" width="500" x="1220" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="g4" parent="1" style="text;html=1;align=left;fontSize=15;fontStyle=1;fontColor=#334155;" value="04  PEDIDOS" vertex="1">
+          <mxGeometry height="30" width="1680" x="30" y="695" as="geometry" />
+        </mxCell>
+        <mxCell id="CLIENTE" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background:#dbeafe;padding:8px;font-size:14px;font-weight:bold;text-align:center;border-bottom:1px solid #64748b&quot;&gt;CLIENTE&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK  id_cliente&lt;br&gt;nombre&lt;br&gt;UQ  correo&lt;br&gt;contrasena_hash&lt;/div&gt;" vertex="1">
+          <mxGeometry height="131" width="260" x="40" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="SESION" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background:#dbeafe;padding:8px;font-size:14px;font-weight:bold;text-align:center;border-bottom:1px solid #64748b&quot;&gt;SESION&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK  id_sesion&lt;br&gt;FK  id_cliente&lt;br&gt;fecha_inicio&lt;br&gt;fecha_expiracion&lt;/div&gt;" vertex="1">
+          <mxGeometry height="131" width="260" x="40" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="DIRECCION" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background:#dbeafe;padding:8px;font-size:14px;font-weight:bold;text-align:center;border-bottom:1px solid #64748b&quot;&gt;DIRECCION&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK  id_direccion&lt;br&gt;FK  id_cliente&lt;br&gt;destinatario&lt;br&gt;direccion&lt;br&gt;ciudad&lt;br&gt;telefono&lt;/div&gt;" vertex="1">
+          <mxGeometry height="175" width="260" x="340" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="CATEGORIA" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background:#dcfce7;padding:8px;font-size:14px;font-weight:bold;text-align:center;border-bottom:1px solid #64748b&quot;&gt;CATEGORIA&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK  id_categoria&lt;br&gt;nombre&lt;/div&gt;" vertex="1">
+          <mxGeometry height="87" width="260" x="620" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="ARTICULO" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background:#dcfce7;padding:8px;font-size:14px;font-weight:bold;text-align:center;border-bottom:1px solid #64748b&quot;&gt;ARTICULO&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK  id_articulo&lt;br&gt;FK  id_categoria&lt;br&gt;nombre&lt;br&gt;descripcion&lt;br&gt;imagen_url&lt;br&gt;precio&lt;br&gt;stock&lt;/div&gt;" vertex="1">
+          <mxGeometry height="197" width="260" x="620" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="CARACTERISTICA" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background:#dcfce7;padding:8px;font-size:14px;font-weight:bold;text-align:center;border-bottom:1px solid #64748b&quot;&gt;CARACTERISTICA&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK  id_caracteristica&lt;br&gt;FK  id_articulo&lt;br&gt;nombre&lt;br&gt;valor&lt;/div&gt;" vertex="1">
+          <mxGeometry height="131" width="260" x="930" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="ETIQUETA" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background:#dcfce7;padding:8px;font-size:14px;font-weight:bold;text-align:center;border-bottom:1px solid #64748b&quot;&gt;ETIQUETA&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK  id_etiqueta&lt;br&gt;UQ  nombre&lt;/div&gt;" vertex="1">
+          <mxGeometry height="87" width="260" x="930" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="ARTICULO_ETIQUETA" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background:#dcfce7;padding:8px;font-size:14px;font-weight:bold;text-align:center;border-bottom:1px solid #64748b&quot;&gt;ARTICULO_ETIQUETA&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK, FK  id_articulo&lt;br&gt;PK, FK  id_etiqueta&lt;/div&gt;" vertex="1">
+          <mxGeometry height="87" width="260" x="930" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="CARRO" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background:#fef3c7;padding:8px;font-size:14px;font-weight:bold;text-align:center;border-bottom:1px solid #64748b&quot;&gt;CARRO&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK  id_carro&lt;br&gt;FK, UQ  id_cliente&lt;/div&gt;" vertex="1">
+          <mxGeometry height="87" width="260" x="1300" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="DETALLE_CARRO" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background:#fef3c7;padding:8px;font-size:14px;font-weight:bold;text-align:center;border-bottom:1px solid #64748b&quot;&gt;DETALLE_CARRO&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK, FK  id_carro&lt;br&gt;PK, FK  id_articulo&lt;br&gt;cantidad&lt;/div&gt;" vertex="1">
+          <mxGeometry height="109" width="260" x="1300" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="PEDIDO" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background:#ede9fe;padding:8px;font-size:14px;font-weight:bold;text-align:center;border-bottom:1px solid #64748b&quot;&gt;PEDIDO&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK  id_pedido&lt;br&gt;UQ  numero_pedido&lt;br&gt;FK  id_cliente&lt;br&gt;FK  id_metodo_pago&lt;br&gt;FK  id_tipo_envio&lt;br&gt;fecha&lt;br&gt;costo_envio&lt;/div&gt;" vertex="1">
+          <mxGeometry height="197" width="260" x="620" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="DETALLE_PEDIDO" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background:#ede9fe;padding:8px;font-size:14px;font-weight:bold;text-align:center;border-bottom:1px solid #64748b&quot;&gt;DETALLE_PEDIDO&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK, FK  id_pedido&lt;br&gt;PK, FK  id_articulo&lt;br&gt;cantidad&lt;br&gt;precio_unitario&lt;/div&gt;" vertex="1">
+          <mxGeometry height="131" width="260" x="930" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="DIRECCION_ENVIO" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background:#ede9fe;padding:8px;font-size:14px;font-weight:bold;text-align:center;border-bottom:1px solid #64748b&quot;&gt;DIRECCION_ENVIO&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK, FK  id_pedido&lt;br&gt;destinatario&lt;br&gt;direccion&lt;br&gt;ciudad&lt;br&gt;telefono&lt;/div&gt;" vertex="1">
+          <mxGeometry height="153" width="260" x="620" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="7Bm-Mu7P4HhSClE6NjGN-4" edge="1" parent="1" source="METODO_PAGO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=ERmandOne;endFill=0;startArrow=ERmandOne;startFill=0;" target="7Bm-Mu7P4HhSClE6NjGN-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7Bm-Mu7P4HhSClE6NjGN-5" edge="1" parent="1" source="METODO_PAGO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=ERmandOne;endFill=0;startArrow=ERmandOne;startFill=0;" target="7Bm-Mu7P4HhSClE6NjGN-2">
+          <mxGeometry relative="1" x="0.0051" as="geometry" />
+        </mxCell>
+        <mxCell id="METODO_PAGO" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background: rgb(237, 233, 254); padding: 8px; font-size: 14px; font-weight: bold; text-align: center; border-bottom: 1px solid rgb(100, 116, 139);&quot;&gt;METODO_PAGO&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK&amp;nbsp; metodo_pago&lt;br&gt;nombre&lt;br&gt;categoria&lt;br&gt;metadata&lt;br&gt;ip_origen&lt;br&gt;navegador&lt;br&gt;pagador&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="260" x="40" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="TIPO_ENVIO" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background:#ede9fe;padding:8px;font-size:14px;font-weight:bold;text-align:center;border-bottom:1px solid #64748b&quot;&gt;TIPO_ENVIO&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK  id_tipo_envio&lt;br&gt;nombre&lt;br&gt;costo&lt;/div&gt;" vertex="1">
+          <mxGeometry height="109" width="260" x="340" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="HISTORIAL_ESTADO" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background:#ede9fe;padding:8px;font-size:14px;font-weight:bold;text-align:center;border-bottom:1px solid #64748b&quot;&gt;HISTORIAL_ESTADO&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK  id_historial&lt;br&gt;FK  id_pedido&lt;br&gt;estado&lt;br&gt;fecha&lt;/div&gt;" vertex="1">
+          <mxGeometry height="131" width="260" x="930" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" edge="1" parent="1" source="CLIENTE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.3;exitY=1;entryX=0.3;entryY=0;" target="SESION">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" edge="1" parent="1" source="CLIENTE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.8;exitY=1;entryX=0.5;entryY=0;" target="DIRECCION">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="248" y="340" />
+              <mxPoint x="470" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e26" edge="1" parent="1" source="CLIENTE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToOne;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" target="CARRO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="145" />
+              <mxPoint x="1430" y="145" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e27" edge="1" parent="1" source="CLIENTE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0;exitY=0.6;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="PEDIDO">
+          <mxGeometry relative="1" x="-0.061" as="geometry">
+            <Array as="points">
+              <mxPoint x="40" y="240" />
+              <mxPoint x="20" y="240" />
+              <mxPoint x="20" y="740" />
+              <mxPoint x="750" y="740" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e28" edge="1" parent="1" source="CATEGORIA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ARTICULO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" edge="1" parent="1" source="ARTICULO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" target="CARACTERISTICA">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" edge="1" parent="1" source="ARTICULO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.9;entryX=0;entryY=0.6;" target="ARTICULO_ETIQUETA">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" edge="1" parent="1" source="ETIQUETA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="ARTICULO_ETIQUETA">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1205" y="205" />
+              <mxPoint x="1205" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e32" edge="1" parent="1" source="CARRO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="DETALLE_CARRO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" edge="1" parent="1" source="ARTICULO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.9;exitY=1;entryX=0;entryY=0.8;" target="DETALLE_CARRO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="854" y="635" />
+              <mxPoint x="1260" y="635" />
+              <mxPoint x="1260" y="465" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e34" edge="1" parent="1" source="ARTICULO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="DETALLE_PEDIDO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="750" y="650" />
+              <mxPoint x="1060" y="650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e35" edge="1" parent="1" source="PEDIDO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="DETALLE_PEDIDO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e36" edge="1" parent="1" source="PEDIDO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERmandOne;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="DIRECCION_ENVIO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e37" edge="1" parent="1" source="METODO_PAGO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1.004;exitY=0.821;entryX=0;entryY=0.8;exitDx=0;exitDy=0;exitPerimeter=0;" target="PEDIDO">
+          <mxGeometry relative="1" x="-0.1947" as="geometry">
+            <Array as="points">
+              <mxPoint x="301" y="950" />
+              <mxPoint x="605" y="950" />
+              <mxPoint x="605" y="947.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e38" edge="1" parent="1" source="TIPO_ENVIO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.4;entryX=0;entryY=0.35;" target="PEDIDO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e39" edge="1" parent="1" source="PEDIDO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;exitX=0.9;exitY=1;entryX=0.5;entryY=0;" target="HISTORIAL_ESTADO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="854" y="1050" />
+              <mxPoint x="1060" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;align=left;verticalAlign=top;spacing=12;fontSize=13;" value="&lt;b&gt;Reglas:&lt;/b&gt;&lt;br&gt;• Cantidad &amp;gt; 0; stock ≥ 0.&lt;br&gt;• Un carro por cliente.&lt;br&gt;• Precio y dirección históricos en el pedido.&lt;br&gt;• El estado actual se deriva del historial.&lt;br&gt;• La compra directa no requiere carro." vertex="1">
+          <mxGeometry height="170" width="380" x="1300" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="7Bm-Mu7P4HhSClE6NjGN-6" edge="1" parent="1" source="7Bm-Mu7P4HhSClE6NjGN-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=ERmandOne;startFill=0;endArrow=ERmandOne;endFill=0;" target="7Bm-Mu7P4HhSClE6NjGN-3">
+          <mxGeometry relative="1" x="0.2" as="geometry" />
+        </mxCell>
+        <mxCell id="7Bm-Mu7P4HhSClE6NjGN-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background: rgb(237, 233, 254); padding: 8px; font-size: 14px; font-weight: bold; text-align: center; border-bottom: 1px solid rgb(100, 116, 139);&quot;&gt;METADATA&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK id_metadata&lt;br&gt;FK&amp;nbsp; metodo_pago&lt;br&gt;número&lt;br&gt;banco&lt;br&gt;titular (pagador)&lt;br&gt;numero_cuotas&lt;br&gt;pais&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="260" x="30" y="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="7Bm-Mu7P4HhSClE6NjGN-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=left;verticalAlign=top;spacing=0;fontSize=12;overflow=fill;" value="&lt;div style=&quot;background: rgb(237, 233, 254); padding: 8px; font-size: 14px; font-weight: bold; text-align: center; border-bottom: 1px solid rgb(100, 116, 139);&quot;&gt;PAGADOR&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;PK id_pagador&lt;br&gt;FK&amp;nbsp; metodo_pago&lt;br&gt;nombre&lt;br&gt;identificacion&lt;br&gt;tipo_identificacion&lt;br&gt;correo_electronico&lt;br&gt;celular&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px;line-height:1.55&quot;&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="260" x="325" y="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="7Bm-Mu7P4HhSClE6NjGN-7" parent="1" style="text;whiteSpace=wrap;html=1;" value="&amp;nbsp;" vertex="1">
+          <mxGeometry height="40" width="40" x="-580" y="110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
