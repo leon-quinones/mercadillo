@@ -149,3 +149,34 @@ test('serializa escrituras concurrentes y descarta trabajos asíncronos', async 
   await assert.rejects(db.transaction(async tx => tx.delete('cliente', 'c')), { code: 'invalid' });
   assert.deepEqual(db.list('cliente'), [client]);
 });
+
+test('rechaza colecciones fuera del esquema con el error de persistencia invalid', async t => {
+  const { db, entries } = fixture();
+  const missing = 'coleccion_inexistente';
+  const operations = {
+    get: () => db.get(missing, 'c'),
+    list: () => db.list(missing),
+    prototype: () => db.list('constructor'),
+    create: () => db.create(missing, client),
+    update: () => db.update(missing, 'c', { nombre: 'Otro' }),
+    delete: () => db.delete(missing, 'c'),
+    transaction: () => db.transaction(tx => {
+      tx.create('cliente', client);
+      tx.list(missing);
+    }),
+  };
+  for (const [name, operation] of Object.entries(operations)) {
+    await t.test(name, async () => {
+      await assert.rejects(async () => operation(), { name: 'PersistenceError', code: 'invalid' });
+      assert.equal(entries.size, 0);
+    });
+  }
+});
+
+test('una actualización parcial conserva los demás campos tras volver a cargar', async () => {
+  const { db, open } = fixture();
+  await db.create('cliente', client);
+  const expected = { ...client, nombre: 'Nombre actualizado' };
+  assert.deepEqual(await db.update('cliente', 'c', { nombre: expected.nombre }), expected);
+  assert.deepEqual(open().get('cliente', 'c'), expected);
+});

@@ -27,7 +27,7 @@ Usa Node.js 22.22.3 o posterior dentro de la rama 22, Node.js 24.15.0 o posterio
 
 Las claves simples son cadenas. Las claves compuestas se pasan como objetos con los campos de la clave, por ejemplo `{ id_articulo: 'art-1', id_etiqueta: 'et-1' }`. La unicidad se aplica por colección y usa comparación exacta. Las fechas usan cadenas UTC en el formato retornado por `Date.prototype.toISOString()`.
 
-`PersistenceError.code` devuelve `invalid` para datos, claves o cambios inválidos, `duplicate` para violaciones de unicidad, `not-found` para actualizar o borrar un registro ausente, `integrity` para referencias o cardinalidades inválidas, `corrupt` para datos persistidos ilegibles o inconsistentes y `storage` para bloqueos o fallos de acceso y cuota. Las lecturas lanzan el error y las escrituras rechazan la promesa. Si una transacción falla, la instantánea anterior se conserva.
+`PersistenceError.code` devuelve `invalid` para colecciones desconocidas, datos, claves o cambios inválidos, `duplicate` para violaciones de unicidad, `not-found` para actualizar o borrar un registro ausente, `integrity` para referencias o cardinalidades inválidas, `corrupt` para datos persistidos ilegibles o inconsistentes y `storage` para bloqueos o fallos de acceso y cuota. Las lecturas lanzan el error y las escrituras rechazan la promesa. Si una transacción falla, la instantánea anterior se conserva.
 
 ## Consumo desde un repositorio
 

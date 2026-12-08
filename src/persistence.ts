@@ -130,9 +130,17 @@ function validateDatabase(db: Database): void {
   }
 }
 
+function rowsFor(db: Database, collection: Collection): Row[] {
+  if (typeof collection !== 'string' || !Object.hasOwn(db, collection)) {
+    fail('invalid', 'Colección desconocida');
+  }
+  return db[collection];
+}
+
 function findIndex(db: Database, collection: Collection, key: unknown): number {
+  const rows = rowsFor(db, collection);
   const encoded = lookupKey(collection, key);
-  return db[collection].findIndex(row => keyOf(collection, row) === encoded);
+  return rows.findIndex(row => keyOf(collection, row) === encoded);
 }
 
 function read<C extends Collection>(db: Database, collection: C, key: unknown): Entity<C> | undefined {
@@ -141,7 +149,7 @@ function read<C extends Collection>(db: Database, collection: C, key: unknown): 
 }
 
 function list<C extends Collection>(db: Database, collection: C): Entity<C>[] {
-  return db[collection].map(row => ({ ...row }) as Entity<C>);
+  return rowsFor(db, collection).map(row => ({ ...row }) as Entity<C>);
 }
 
 function transactionCrud(db: Database): Crud {
@@ -149,10 +157,11 @@ function transactionCrud(db: Database): Crud {
     get: (collection, key) => read(db, collection, key),
     list: collection => list(db, collection),
     create(collection, entity) {
+      const rows = rowsFor(db, collection);
       validateRow(collection, entity);
       const key = keyOf(collection, entity);
-      if (db[collection].some(row => keyOf(collection, row) === key)) fail('duplicate', collection);
-      db[collection].push({ ...entity });
+      if (rows.some(row => keyOf(collection, row) === key)) fail('duplicate', collection);
+      rows.push({ ...entity });
       return { ...entity };
     },
     update<C extends Collection>(collection: C, key: EntityKey<NoInfer<C>>, changes: Partial<Entity<NoInfer<C>>>) {
