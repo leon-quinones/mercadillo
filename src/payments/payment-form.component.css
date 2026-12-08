@@ -1,0 +1,21 @@
+:host { display: block; }
+.payment { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+.note { color: #635b79; }
+fieldset { border: 0; padding: 0; }
+legend { margin-bottom: 8px; }
+.methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; }
+.method { display: flex; align-items: center; gap: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 9px; cursor: pointer; }
+.method:has(:checked) { border-color: var(--orange); background: #fff8f0; box-shadow: 0 0 0 1px var(--orange); }
+.method input { accent-color: var(--purple); }
+.icon { font-size: 1.4rem; }
+.fields { display: grid; gap: 12px; margin-block: 14px; }
+.fields label { display: grid; gap: 5px; font-size: .94rem; font-weight: 700; }
+.fields input, .fields select { width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: white; font-weight: 400; }
+.columns { display: grid; gap: 12px; }
+.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.examples { display: flex; flex-wrap: wrap; gap: 6px; }
+.continue { margin-top: 12px; padding: 8px 18px; border: 1px solid #d9700a; border-radius: 8px; background: var(--orange); font-weight: 700; }
+.continue:disabled { opacity: .55; cursor: default; }
+.error { margin-top: 8px; color: #842813; }
+@media (max-width: 560px) { .two, .three { grid-template-columns: 1fr; } }

@@ -6,7 +6,8 @@
     "build": "ngc",
     "test": "npm run build && node --test",
     "build:browser": "npm run build && node scripts/catalog-browser.mjs",
-    "start": "npm run build && node scripts/catalog-browser.mjs --serve"
+    "start": "npm run build && node scripts/catalog-browser.mjs --serve",
+    "test:payment-browser": "node scripts/verify-payment-browser.mjs"
   },
   "dependencies": {
     "@angular/common": "22.2.2",
@@ -21,6 +22,7 @@
     "@angular/compiler-cli": "22.2.2",
     "@babel/core": "8.0.1",
     "esbuild": "0.28.2",
+    "playwright-core": "1.65.2",
     "typescript": "6.0.3"
   },
   "engines": {

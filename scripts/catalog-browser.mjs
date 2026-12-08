@@ -14,9 +14,9 @@ const angularLinker = {
 };
 
 const outdir = 'dist/browser';
-const options = { entryPoints: ['dist/main.js'], bundle: true, format: 'esm', outdir, plugins: [angularLinker] };
+const options = { entryPoints: { main: 'dist/main.js', 'payment-demo': 'dist/payments/payment-demo.js' }, bundle: true, format: 'esm', outdir, plugins: [angularLinker] };
 await mkdir(outdir, { recursive: true });
-await Promise.all(['index.html', 'styles.css'].map(file => copyFile(`src/${file}`, `${outdir}/${file}`)));
+await Promise.all(['index.html', 'pago.html', 'styles.css'].map(file => copyFile(`src/${file}`, `${outdir}/${file}`)));
 
 if (process.argv.includes('--serve')) {
   const bundler = await context(options);

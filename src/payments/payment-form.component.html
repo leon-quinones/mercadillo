@@ -1,0 +1,84 @@
+<section class="payment" aria-labelledby="payment-title">
+  <h2 id="payment-title">Método de pago</h2>
+  <p class="note">Pago simulado. Usa únicamente los datos de demostración. No se realiza ningún cobro.</p>
+  <form [formGroup]="form" (ngSubmit)="continue()" autocomplete="off">
+    <fieldset [disabled]="busy()">
+      <legend>Selecciona cómo pagar</legend>
+      <div class="methods">
+        @for (method of methods; track method.id) {
+          <label class="method">
+            <input type="radio" formControlName="method" [value]="method.id">
+            <span class="icon" aria-hidden="true">{{ method.icon }}</span>
+            <strong>{{ method.label }}</strong>
+          </label>
+        }
+      </div>
+
+      @switch (selected()) {
+        @case ('card') {
+          <div class="fields" formGroupName="card">
+            <div><button type="button" class="chip" (click)="fillCard()">Usar tarjeta de ejemplo</button></div>
+            <div class="columns two">
+              <label>Número de tarjeta <input formControlName="number" inputmode="numeric" maxlength="23"></label>
+              <label>Nombre del titular <input formControlName="holder" maxlength="64"></label>
+            </div>
+            <div class="columns three">
+              <label>Vence (MM/AA) <input formControlName="expiration" placeholder="MM/AA" maxlength="5"></label>
+              <label>CVV simulado <input type="password" formControlName="cvc" inputmode="numeric" maxlength="3"></label>
+              <label>Cuotas
+                <select formControlName="installments">
+                  <option [ngValue]="null">Selecciona</option>
+                  @for (option of installments; track option) {
+                    <option [ngValue]="option">{{ option === 1 ? '1 cuota' : option + ' cuotas' }}</option>
+                  }
+                </select>
+              </label>
+            </div>
+            @if (form.controls.card.dirty && form.controls.card.invalid) {
+              <p class="note">Usa la tarjeta de ejemplo, un vencimiento vigente y selecciona las cuotas.</p>
+            }
+          </div>
+        }
+        @case ('bre') {
+          <div class="fields" formGroupName="bre">
+            <div class="examples">
+              @for (example of breExamples; track example.key) {
+                <button type="button" class="chip" (click)="form.controls.bre.controls.key.setValue(example.key)">
+                  {{ example.label }} de ejemplo
+                </button>
+              }
+            </div>
+            <label>Llave Bre-B (celular, correo o documento) <input formControlName="key" maxlength="64"></label>
+            @if (form.controls.bre.dirty && form.controls.bre.invalid) {
+              <p class="note">Usa una llave Bre-B de ejemplo.</p>
+            }
+          </div>
+        }
+        @case ('banco') {
+          <div class="fields" formGroupName="banco">
+            <div><button type="button" class="chip" (click)="fillBank()">Usar documento de ejemplo</button></div>
+            <div class="columns two">
+              <label>Tipo de documento
+                <select formControlName="documentType">
+                  <option value="">Selecciona</option>
+                  @for (type of documentTypes; track type.id) {
+                    <option [value]="type.id">{{ type.label }}</option>
+                  }
+                </select>
+              </label>
+              <label>Número de documento <input formControlName="document" inputmode="numeric" maxlength="12"></label>
+            </div>
+            @if (form.controls.banco.dirty && form.controls.banco.invalid) {
+              <p class="note">Selecciona el tipo de documento y usa el número de ejemplo.</p>
+            }
+          </div>
+        }
+      }
+
+      <button class="continue" type="submit" [disabled]="status() !== 'VALID' || busy()">
+        {{ busy() ? 'Registrando…' : 'Continuar' }}
+      </button>
+    </fieldset>
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  </form>
+</section>
