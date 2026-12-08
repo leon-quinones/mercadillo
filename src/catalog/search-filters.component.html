@@ -1,0 +1,75 @@
+<aside class="filters" aria-labelledby="filters-title">
+  <h2 id="filters-title">Búsqueda avanzada</h2>
+  <form [formGroup]="form" (submit)="$event.preventDefault()">
+    <fieldset>
+      <legend>Categoría</legend>
+      <select aria-label="Categoría" formControlName="categoryId">
+        <option [ngValue]="null">Todas las categorías</option>
+        @for (category of categories(); track category.id) {
+          <option [ngValue]="category.id">{{ category.name }} ({{ category.count }})</option>
+        }
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>Precio</legend>
+      <div class="price-range">
+        <label>Mínimo <input type="number" min="0" step="any" placeholder="$ 0" formControlName="minimumPrice"></label>
+        <label>Máximo <input type="number" min="0" step="any" placeholder="Sin tope" formControlName="maximumPrice"></label>
+      </div>
+    </fieldset>
+
+    @if (tags().length) {
+      <fieldset>
+        <legend>Etiquetas</legend>
+        @for (tag of tags(); track tag.id) {
+          <label class="check">
+            <input #tagControl type="checkbox" [checked]="state().tagIds.includes(tag.id)"
+              (change)="toggle('tagIds', tag.id, tagControl.checked)">
+            <span>{{ tag.name }}</span><span class="facet-count">({{ tag.count }})</span>
+          </label>
+        }
+      </fieldset>
+    }
+
+    @if (brands().length) {
+      <fieldset>
+        <legend>Marca</legend>
+        @for (brand of brands(); track brand) {
+          <label class="check">
+            <input #brandControl type="checkbox" [checked]="state().brands.includes(brand)"
+              (change)="toggle('brands', brand, brandControl.checked)">
+            {{ brand }}
+          </label>
+        }
+      </fieldset>
+    }
+
+    @if (hasRatings()) {
+      <label class="field-label">Calificación
+        <select formControlName="minimumRating">
+          <option [ngValue]="null">Todas</option>
+          <option [ngValue]="4">4 estrellas o más</option>
+          <option [ngValue]="3">3 estrellas o más</option>
+        </select>
+      </label>
+    }
+
+    <fieldset>
+      <legend>Disponibilidad y texto</legend>
+      <label class="check"><input type="checkbox" formControlName="inStock"> Solo con stock</label>
+      <label class="check"><input type="checkbox" formControlName="includeDescription"> Buscar también en la descripción</label>
+    </fieldset>
+
+    <label class="field-label">Ordenar por
+      <select formControlName="sort">
+        <option value="featured">Orden del catálogo</option>
+        <option value="price-asc">Precio de menor a mayor</option>
+        <option value="price-desc">Precio de mayor a menor</option>
+        <option value="name-asc">Nombre de A a Z</option>
+        <option value="name-desc">Nombre de Z a A</option>
+      </select>
+    </label>
+    <button class="button reset" type="button" (click)="clear()">Limpiar filtros</button>
+  </form>
+</aside>

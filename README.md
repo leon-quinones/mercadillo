@@ -14,6 +14,25 @@ npm test
 
 Usa Node.js 22.22.3 o posterior dentro de la rama 22, Node.js 24.15.0 o posterior dentro de la rama 24, o Node.js 26 en adelante.
 
+## HU-06 · Búsqueda avanzada
+
+```sh
+npm ci
+npm start
+```
+
+Abre `http://127.0.0.1:4200`. `npm run build:browser` genera la aplicación en `dist/browser`. La pantalla consulta los registros de DP-01 del mismo origen del navegador. Un catálogo sin artículos muestra «No hay resultados». La aplicación no carga datos de demostración.
+
+La búsqueda básica usa el nombre y combina todos los términos sin distinguir tildes ni mayúsculas. La opción de descripción amplía el texto consultado. El intervalo de precio incluye ambos límites. Los grupos de filtros se combinan entre sí, las etiquetas seleccionadas se requieren todas y las marcas seleccionadas se combinan como alternativas. Con disponibilidad activa se exige `stock > 0`.
+
+- **Categorías**. El contador muestra el total del catálogo, como en las tarjetas de categorías del prototipo.
+- **Etiquetas**. El contador respeta texto, categoría, precio, marca, calificación y disponibilidad. Se omite la selección de etiquetas al calcularlo, para mostrar cuántos productos cumplen los demás filtros para cada etiqueta.
+- **Marca y calificación**. Los controles aparecen cuando existen características llamadas `Marca` o `Calificación`, respectivamente. La calificación acepta valores de 0 a 5 con separador decimal de punto o coma. Los artículos sin calificación válida quedan fuera cuando se aplica ese filtro.
+
+El panel emite los criterios desde Reactive Forms. La pantalla de resultados los envía a `ProductController.search`, que valida la solicitud y la delega a `ProductService`. `ProductRepository` consulta las cinco colecciones del catálogo a través de DP-01. El controlador también ofrece `searchBasic(text)` para buscar solo por nombre.
+
+La prueba de integración de HU-06, incluida en `npm test`, lee los 25 artículos y sus calificaciones directamente del HTML original mediante `scripts/prototype-catalog.mjs`. Carga los registros en una instancia aislada de DP-01 con sus categorías, etiquetas, marcas y calificaciones. Los iconos del HTML son emojis y el importador deja `imagen_url` vacío.
+
 ## Contrato público
 
 | Operación | Resultado |

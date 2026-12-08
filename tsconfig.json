@@ -3,7 +3,7 @@
     "target": "ES2022",
     "module": "NodeNext",
     "lib": [
-      "ES2022",
+      "ES2024",
       "DOM"
     ],
     "strict": true,
@@ -14,5 +14,8 @@
   },
   "include": [
     "src/**/*.ts"
-  ]
+  ],
+  "angularCompilerOptions": {
+    "strictTemplates": true
+  }
 }
